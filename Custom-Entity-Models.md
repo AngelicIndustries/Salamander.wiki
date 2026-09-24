@@ -43,7 +43,7 @@ The target set covers vanilla 1.7.10 and the corresponding entities in Et Futuru
 
 ## Compatibility limits
 
-EMF/ETF extensions, ETF random entity textures, and animated player models such as Fresh Moves are separate, later work.
+[Player models](Player-Models) covers the first EMF milestone, Just Expressions. Broader EMF/ETF extensions, ETF random entity textures, and Fresh Moves remain later work.
 
 Animation inputs or rule facts for mechanics absent from 1.7.10, such as glowing entities or villager trade levels, retain their unavailable/default values.
 
