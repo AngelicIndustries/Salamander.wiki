@@ -19,6 +19,7 @@ Settings are in the `cem` category of `config/salamander/salamander.cfg`. Reload
 | Setting | Purpose |
 | --- | --- |
 | `enabled` | Load custom entity models for supported vanilla and Et Futurum Requiem targets. |
+| `playerModels` | Load player models, capes, and EFR elytra from player packs. |
 | `emissiveTextures` | Render emissive textures associated with custom entity models. |
 | `serverAnimationSignals` | Synchronize aggression and melee-attack signals when both client and server support Salamander's CEM channel. |
 
@@ -43,7 +44,7 @@ The target set covers vanilla 1.7.10 and the corresponding entities in Et Futuru
 
 ## Compatibility limits
 
-[Player models](Player-Models) covers the first EMF milestone, Just Expressions. Broader EMF/ETF extensions, ETF random entity textures, and Fresh Moves remain later work.
+[Player models](Player-Models) covers Just Expressions and Fresh Moves, including capes and EFR elytra. Broader EMF/ETF extensions and ETF random entity textures remain later work.
 
 Animation inputs or rule facts for mechanics absent from 1.7.10, such as glowing entities or villager trade levels, retain their unavailable/default values.
 
