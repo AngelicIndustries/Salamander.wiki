@@ -28,7 +28,7 @@ The additional expression features are `wraprad`, `wrapdeg`, `move_forward`, `mo
 
 The loader checks both `optifine/cem` and `emf/cem`, including per-model subdirectories. Resource-pack priority wins; within the same priority, EMF directories win, then subdirectories. Relative JPM imports and the existing CEM animation functions work in either directory. The `distance` animation input is available for the pack's detail adjustments.
 
-Player-pack support is partial EMF/ETF compatibility. Additional EMF functions, general ETF random textures, and ETF skin features remain later work.
+Player-pack support is partial EMF/ETF compatibility. [Random entity textures](Random-Entity-Textures) are supported separately. Additional EMF functions and ETF skin features remain later work.
 
 ## Validation
 

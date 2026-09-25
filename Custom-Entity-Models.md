@@ -44,7 +44,7 @@ The target set covers vanilla 1.7.10 and the corresponding entities in Et Futuru
 
 ## Compatibility limits
 
-[Player models](Player-Models) covers Just Expressions and Fresh Moves, including capes and EFR elytra. Broader EMF/ETF extensions and ETF random entity textures remain later work.
+[Player models](Player-Models) covers Just Expressions and Fresh Moves, including capes and EFR elytra. [Random entity textures](Random-Entity-Textures) covers numbered variants and texture-selection rules. Broader EMF/ETF extensions remain later work.
 
 Animation inputs or rule facts for mechanics absent from 1.7.10, such as glowing entities or villager trade levels, retain their unavailable/default values.
 

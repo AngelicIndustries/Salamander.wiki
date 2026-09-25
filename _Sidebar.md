@@ -1,4 +1,5 @@
 * [Home](Home)
 * [Custom entity models (CEM)](Custom-Entity-Models)
 * [Player models](Player-Models)
+* [Random entity textures](Random-Entity-Textures)
 * [Development](Development)

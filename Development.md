@@ -22,13 +22,15 @@ To include the original-pack regression tests, download these ZIPs separately an
 * [Fresh Moves 3.1.1 with eyes](https://modrinth.com/resourcepack/tras-fresh-player/version/BX6pU42f): `+1.21.3 Fresh Moves v3.1.1 (With Animated Eyes).zip`
 * [Fresh Moves 3.1.1 without eyes](https://modrinth.com/resourcepack/tras-fresh-player/version/JFOw2pGN): `+1.21.3 Fresh Moves v3.1.1 (No Animated Eyes).zip`
 
+* [Cozy Critters 1](https://modrinth.com/resourcepack/cozy-critters/version/88K0clYD): `cozy-critters-1-19-4.zip`
+
 Set `SALAMANDER_CEM_PACK_DIR` to the directory containing the files:
 
 ```sh
 SALAMANDER_CEM_PACK_DIR=/path/to/packs ./gradlew build
 ```
 
-These optional tests exercise all 114 Fresh Animations models, its model-selection rules, and the spider extension across animation frames. When the Just Expressions ZIP is present, they also check its wide and slim models, facial geometry, and animations. The Fresh Moves checks exercise both player sizes across movement states, overlay alignment, native arm poses, static hands, and body variables shared with capes and elytra. The packs are not bundled with Salamander.
+These optional tests exercise all 114 Fresh Animations models, its model-selection rules, and the spider extension across animation frames. When the Just Expressions ZIP is present, they also check its wide and slim models, facial geometry, and animations. The Fresh Moves checks exercise both player sizes across movement states, overlay alignment, native arm poses, static hands, and body variables shared with capes and elytra. Cozy Critters checks exercise its original random-texture rules, including weighted variants and baby/biome conditions. The packs are not bundled with Salamander.
 
 See [Custom entity models](Custom-Entity-Models) for supported targets, configuration, and adding compatibility for other backports.
 
