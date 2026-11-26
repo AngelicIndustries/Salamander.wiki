@@ -25,6 +25,7 @@ The config screen (Mods, Salamander, Config) has a button per category:
 * **Skins**: hide layers under armor, see-through layers, see-through base skin.
 * **3D layers**: the master switch, the distance beyond which layers are drawn flat, voxel sizes, and a **Layers** button with the per-layer toggles.
 * **Skulls**: 3D hat layers on player heads, and their voxel size.
+* **Expression editor**, in a world: prepares your skin's eyes and brows for Just Expressions and Fresh Moves; see [Expression editor](Expression-Editor).
 
 They are stored in `config/salamander/salamander.cfg`. Settings from older Wawel Auth versions, which drew the layers before, are carried over once.
 

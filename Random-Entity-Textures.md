@@ -35,7 +35,12 @@ baby.2=true
 textures.3=1-4
 ```
 
-The file belongs beside the variants, named `cow.properties` in this example. Incorrect rule files log a diagnostic and retain the original texture.
+The file belongs beside the variants, named `cow.properties` in this example. Rule files are read as ETF reads them, and what can't be read is logged with the file's name:
+
+* An unknown or unreadable condition is left out of its rule; the rest of the rule still applies.
+* A rule whose texture choices can't be read is left out of the file.
+* Fewer weights than choices are padded with their average, and extra weights are dropped. Unusable weights pick uniformly.
+* `seedOffset.N` shifts a rule's random choice, and `seedSource.N=vehicle` seeds it from the entity being ridden.
 
 ## Selection behavior
 
@@ -45,7 +50,7 @@ Name, age, health and other changing conditions are refreshed each client tick. 
 
 Texture layers without their own rules follow the main texture's selected number, including wool and eye textures. Missing layer variants use the native layer texture. State textures such as angry wolves, attacking ghasts and nectar-carrying bees can inherit their base texture's properties. Explicit layer rules take precedence. CEM parts with their own textures can use independent rules as well.
 
-Existing CEM emissive rendering looks up the mask belonging to the selected texture. This milestone does not add a general emissive render pass to every native renderer.
+[Emissive textures](Custom-Entity-Models#emissive-textures) look up the mask belonging to the selected texture, on every entity and block entity.
 
 ## Supported conditions
 
@@ -58,10 +63,14 @@ Additional ETF conditions mapped to available 1.7.10 data are:
 * `creeperCharged` and `angry`/`isAngry` for wolves, endermen and blazes.
 * `items`, including item IDs and `any`, `none`, `holding`, and `wearing`.
 * `language`, `hour`, `minute`, `second`, `monthDay`, `month`, `weekDay`, `yearDay`, and `year`.
+* `modLoaded`, `resourcepack`, `difficulty`, `clientGameMode`, `hardcore`, `isCreative`, `isClientPlayer`, `isTeammate`, and `usingShaders`.
+* `temperature`, `blockBelow` and `blockBelowSolid`.
+
+ETF's alternative key names work too, such as `biome`, `block`, `height`, `team`, `item`, `isAngry`, `is_moving`, `max_health`, `distance` and `modsLoaded`.
 
 Modern biome names are mapped where a corresponding legacy biome exists. Dimensions use `overworld`, `the_nether`, `the_end`, or a numeric ID for other dimensions. Equipment and NBT checks use the legacy item IDs and NBT format. Modern villager levels, block-state properties, and other absent mechanics are not invented.
 
-This is partial ETF compatibility. Additional predicates, ETF player-skin features, general emissive rendering, render-layer overrides, particle overrides and brightness overrides remain outside this milestone. Player skin/cape randomization, stitched atlases and dynamically composed horse textures are not handled by this texture resolver. See [Player models](Player-Models) for the separate player-pack support.
+This is partial ETF compatibility. ETF player-skin features, render-layer overrides, particle overrides and brightness overrides remain outside it. Player skin/cape randomization, stitched atlases and dynamically composed horse textures are not handled by this texture resolver. See [Player models](Player-Models) for the separate player-pack support.
 
 ## Validation
 

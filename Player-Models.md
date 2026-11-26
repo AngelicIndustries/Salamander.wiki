@@ -5,12 +5,12 @@ Salamander supports [Just Expressions 1.2.1](https://modrinth.com/resourcepack/j
 ## Using Just Expressions
 
 1. Enable the resource pack in Minecraft's normal resource-pack list.
-2. Prepare your skin using the [pack author's eye and eyebrow guides](https://github.com/IthanMendoza/Fresh-Moves/wiki). The extra pixels select and supply the animated facial features. Leave the original face intact, as the guide instructs.
+2. Prepare your skin with Salamander's [expression editor](Expression-Editor), or by hand using the [pack author's eye and eyebrow guides](https://github.com/IthanMendoza/Fresh-Moves/wiki). The extra pixels select and supply the animated facial features. Leave the original face intact, as the guide instructs.
 3. Upload that prepared skin through your normal skin provider. Other players with prepared skins also animate on your client.
 
 Player models are enabled by default. Set `cem.playerModels=false` in `config/salamander/salamander.cfg` and reload resources to disable them while keeping mob CEM enabled. The main `cem.enabled` setting disables both.
 
-No server component or modern-skin mod is required for this milestone. Salamander preserves the original skin pixels for CEM, including transparency and the lower half of modern skins. Legacy skins are expanded with mirrored left limbs. These CEM textures are separate from the textures used by native rendering.
+No server component or modern-skin mod is required. Salamander preserves the original skin pixels for CEM, including transparency and the lower half of modern skins. Legacy 64x32 skins are expanded with mirrored left limbs, and keep their transparency where no part of the player shows, as 64x64 skins do, so animated eyes don't show black blocks on them. These CEM textures are separate from the textures used by native rendering.
 
 Wide and slim models use `player.jem` and `player_slim.jem`. First-person hands use the pack's geometry with the native hand pose; body animations do not move the hand. Removing the pack or disabling player models restores native rendering.
 
@@ -28,7 +28,7 @@ The additional expression features are `wraprad`, `wrapdeg`, `move_forward`, `mo
 
 The loader checks both `optifine/cem` and `emf/cem`, including per-model subdirectories. Resource-pack priority wins; within the same priority, EMF directories win, then subdirectories. Relative JPM imports and the existing CEM animation functions work in either directory. The `distance` animation input is available for the pack's detail adjustments.
 
-Player-pack support is partial EMF/ETF compatibility. [Random entity textures](Random-Entity-Textures) are supported separately. Additional EMF functions and ETF skin features remain later work.
+Player-pack support is partial EMF/ETF compatibility. EMF's functions and variables are listed on [Custom entity models](Custom-Entity-Models#animations), and [random entity textures](Random-Entity-Textures) are supported separately. ETF's player skin features remain later work.
 
 ## Validation
 
@@ -36,12 +36,8 @@ The packaged mod was checked on Forge 1.7.10 with Java 8 in isolated Xvfb client
 
 Skin checks included original downloaded pixels, dynamic textures, legacy skins, default skins, and slim metadata arriving through the skin callback. The last case also checks that assigning a network entity ID does not lose the selected model. These checks do not establish compatibility with every shader or player-rendering mod.
 
-## WawelAuth integration
+## Wawel Auth
 
-Explicit WawelAuth compatibility is deferred while [draft PR #19](https://github.com/JackOfNoneTrades/WawelAuth/pull/19) settles. The design review used commit `4458bd2773781f9ef26a5d79c798155d07f8d6f9`, which introduces `IModelBipedModern` and changes overlay visibility and translucent render passes.
-
-Salamander currently uses vanilla player, model, skin-decoding, and texture hooks. It refreshes bindings when a renderer swaps native arm objects. It does not depend on WawelAuth's current implementation or call the draft API. Compatibility with WawelAuth's overlay rendering is not yet established.
-
-The future adapter needs to bind the draft's actual overlay parts, respect each layer's disabled/flat/volumetric state, and coordinate CEM replacements with its translucent passes and voxel meshes.
+With [Wawel Auth](https://github.com/AngelicIndustries/WawelAuth), player models use each player's skin from their own auth provider, and Salamander draws the skin layers over the model, flat or 3D (see [Player skins](Player-Skins)). The [expression editor](Expression-Editor) can upload a prepared skin through Wawel Auth.
 
 See [Development](Development#resource-pack-regression-tests) for tests using the original pack.

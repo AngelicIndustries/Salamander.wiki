@@ -1,6 +1,7 @@
 * [Home](Home)
 * [Custom entity models (CEM)](Custom-Entity-Models)
 * [Player models](Player-Models)
+* [Expression editor](Expression-Editor)
 * [Player skins](Player-Skins)
 * [Random entity textures](Random-Entity-Textures)
 * [Development](Development)
